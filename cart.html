@@ -1,0 +1,131 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2334c759'/%3E%3Cpath d='M13 25h38l-4.5 25a4 4 0 0 1-3.9 3.3H21.4a4 4 0 0 1-3.9-3.3z' fill='white'/%3E%3Cpath d='M24 25l5-11M40 25l-5-11' stroke='white' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M25.5 37.5l5 5.5 9.5-11' stroke='%23248a3d' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Корзина — Честная корзина</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--text-sec:#86868b;--muted:#6e6e73;--accent:#34c759;--accent-dark:#248a3d;--orange:#ff9500;--line:#d2d2d7;--shadow-lg:0 12px 40px rgba(0,0,0,.12);--radius:14px;--radius-sm:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.47;letter-spacing:-.022em}
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid rgba(0,0,0,.08)}
+.nav{width:100%;padding:12px 32px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:600;text-decoration:none;color:var(--text)}.logo span{color:var(--accent)}
+.back{color:var(--muted);text-decoration:none;font-size:14px}.back:hover{color:var(--text)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px 80px}
+h1{font-size:34px;font-weight:700;letter-spacing:-.03em;margin:0 0 8px}
+.subhead{color:var(--muted);font-size:15px;margin:0 0 24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.panel{background:var(--card);border-radius:20px;padding:28px;position:relative;display:flex;flex-direction:column;gap:16px;box-shadow:0 2px 12px rgba(0,0,0,.05);border:.5px solid rgba(0,0,0,.04);transition:all .3s}
+.panel:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.store{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%}
+.d-5ka{background:var(--accent)}.d-dixy{background:var(--orange)}
+.total{font-size:44px;font-weight:700;letter-spacing:-.03em}
+.r{display:flex;justify-content:space-between;padding:12px 0;border-bottom:.5px solid rgba(0,0,0,.06);font-size:14px;color:var(--muted)}
+.r .v{color:var(--text);font-weight:600}
+details{border:.5px solid rgba(0,0,0,.06);border-radius:var(--radius-sm);padding:12px 16px;font-size:14px;background:var(--bg)}
+summary{cursor:pointer;font-weight:600;user-select:none}
+.item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:.5px solid rgba(0,0,0,.04);font-size:14px}
+.item:last-child{border:none}
+.item img{width:42px;height:42px;border-radius:10px;object-fit:contain;background:var(--card);flex:0 0 42px}
+.item .ph{width:42px;height:42px;border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:center;flex:0 0 42px;color:var(--muted);font-size:18px}
+.item .txt{flex:1;min-width:0}
+.item .txt .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .txt .pr{color:var(--muted);font-size:13px;margin-top:2px}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:28px;height:28px;border-radius:980px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;color:var(--text);transition:all .2s;display:flex;align-items:center;justify-content:center}
+.qty button:hover{border-color:var(--accent);color:var(--accent);transform:scale(1.05)}
+.qty .n{min-width:22px;text-align:center;font-weight:600}
+.qty .del{border:none;background:transparent;color:#ff3b30;font-size:16px}
+.qty .open{border:none;background:rgba(52,199,89,.12);color:var(--accent);font-size:16px;text-decoration:none;width:28px;height:28px;border-radius:980px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.qty .open:hover{background:var(--accent);color:#fff;transform:scale(1.05)}
+.btns{display:flex;gap:10px;margin-top:8px}
+.btn{flex:1;text-align:center;border-radius:980px;padding:13px;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;border:none;transition:all .2s}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-dark);transform:scale(1.01)}
+.btn.dis{background:var(--bg);color:var(--muted);pointer-events:none;opacity:.6}
+.empty{background:var(--card);border-radius:24px;padding:60px;text-align:center;color:var(--muted);box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.empty a{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;text-decoration:none;border-radius:980px;padding:13px 28px;font-weight:600}
+.discl{color:var(--muted);font-size:12px;text-align:center;margin-top:28px}
+</style></head><body>
+<header><div class="nav">
+<a class="logo" href="index.html">Честная <span>корзина</span></a>
+<a class="back" href="index.html">← Каталог</a>
+</div></header>
+<div class="wrap">
+<h1>Корзина</h1>
+<p class="subhead" id="addrline"></p>
+<div id="root"></div>
+<p class="discl">Сравниваем только стоимость товаров. Финальную цену подтверждает магазин при оформлении.</p>
+</div>
+<script src="data.js"></script>
+<script>
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var A={user:function(){return LS.get('hb_session')||''},
+ cartKey:function(){var u=this.user();return u?'hb_cart_'+u:'hb_cart'},
+ favKey:function(){var u=this.user();return u?'hb_fav_'+u:'hb_fav'},
+ getFav:function(){try{return JSON.parse(LS.get(this.favKey())||'{}')}catch(e){return{}}},
+ isFav:function(k){return !!this.getFav()[k]},
+ toggleFav:function(k,item){var f=this.getFav();if(f[k])delete f[k];else f[k]=item||1;LS.set(this.favKey(),JSON.stringify(f));return !!f[k]},
+ login:function(p){LS.set('hb_session',p)},logout:function(){LS.set('hb_session','')}};
+var D=window.SITE_DATA.items;
+var CHN={'5ka':'Пятёрочка','dixy':'Дикси'};
+var BASE={'5ka':'https://5ka.ru/','dixy':'https://dixy.ru/'};
+var CART=(function(){
+  try{
+    if(location.hash.length>1){
+      var c=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+      LS.set(A.cartKey(),JSON.stringify(c));return c;
+    }
+  }catch(e){}
+  return JSON.parse(LS.get(A.cartKey())||'{}');
+})();
+function saveCart(){LS.set(A.cartKey(),JSON.stringify(CART))}
+function fmt(p){return p.toLocaleString('ru-RU',{minimumFractionDigits:2})}
+function dBy(url,chain){return D.find(function(d){return d.chain===chain&&d.url===url})}
+var Adr=LS.get('hb_addr');if(Adr)document.getElementById('addrline').textContent='🚚 '+Adr;
+function imgFor(item){
+  if(item.img)return item.img;
+  var f=dBy(item.url,item.chain);
+  return f&&f.img?f.img:'';
+}
+function renderTotals(){
+  var keys=Object.keys(CART);var root=document.getElementById('root');
+  if(!keys.length){root.innerHTML='<div class="empty">Корзина пуста.<br>Добавь товары в каталоге.<br><a href="index.html">В каталог</a></div>';return}
+  var chains=Object.keys(CHN);
+  var results=chains.map(function(c){
+    var items=[],sum=0,units=0;
+    keys.forEach(function(k){
+      var it=CART[k];if(it.chain!==c)return;
+      var q=it.qty||1;sum+=it.price*q;units+=q;
+      items.push({name:it.name,price:it.price,img:imgFor(it),qty:q,key:k,url:it.url});
+    });
+    return {chain:c,items:items,sum:sum,units:units,total:items.length>0?sum:null};
+  });
+  var html='<div class="cards">';
+  results.forEach(function(r){
+    html+='<div class="panel"><div class="store"><span class="dot d-'+r.chain+'"></span>'+CHN[r.chain]+'</div>';
+    if(!r.items.length){html+='<div class="total" style="color:var(--muted)">—</div>'}
+    else{
+      html+='<div class="total">'+fmt(r.total)+' ₽</div>';
+      html+='<div class="r"><span>Товаров</span><span class="v">'+r.units+' шт. ('+r.items.length+' поз.)</span></div>';
+    }
+    html+='<details open><summary>Состав ('+r.items.length+')</summary>';
+    r.items.forEach(function(it){
+      var pict=it.img?'<img loading="lazy" src="'+it.img+'" onerror="this.outerHTML=\'<div class=ph>🛒</div>\';">':'<div class="ph">🛒</div>';
+      html+='<div class="item">'+pict+'<div class="txt"><div class="nm">'+it.name+'</div><div class="pr">'+fmt(it.price)+' ₽ / шт.</div></div>'+
+        '<div class="qty"><button data-dec="'+encodeURIComponent(it.key)+'">−</button><span class="n">'+it.qty+'</span><button data-inc="'+encodeURIComponent(it.key)+'">+</button><a class="open" target="_blank" rel="noopener" href="'+it.url+'" title="Открыть в магазине">🛒</a><button class="del" data-del="'+encodeURIComponent(it.key)+'">✕</button></div>'+
+        '<div style="min-width:84px;text-align:right;font-weight:600">'+fmt(it.price*it.qty)+' ₽</div></div>';
+    });
+    html+='</details><div class="btns">';
+    if(r.items.length)html+='<a class="btn primary" target="_blank" rel="noopener" href="'+BASE[r.chain]+'">В магазин →</a>';
+    else html+='<div class="btn dis">Нет товаров</div>';
+    html+='</div></div>';
+  });
+  html+='</div>';
+  root.innerHTML=html;
+  root.querySelectorAll('[data-inc]').forEach(function(b){b.onclick=function(){var k=decodeURIComponent(b.dataset.inc);var e=CART[k];if(e){e.qty=(e.qty||1)+1;saveCart();renderTotals()}}});
+  root.querySelectorAll('[data-dec]').forEach(function(b){b.onclick=function(){var k=decodeURIComponent(b.dataset.dec);var e=CART[k];if(e){e.qty=(e.qty||1)-1;if(e.qty<=0)delete CART[k];saveCart();renderTotals()}}});
+  root.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var k=decodeURIComponent(b.dataset.del);delete CART[k];saveCart();renderTotals()}});
+}
+renderTotals();
+</script></body></html>
